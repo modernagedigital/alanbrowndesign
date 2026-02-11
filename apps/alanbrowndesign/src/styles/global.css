@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-neutral-50: #fafafa;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+  --color-emerald-400: #34d399;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,37 @@
+---
+const skills = [
+	'TypeScript',
+	'React',
+	'Next.js',
+	'Astro',
+	'Tailwind CSS',
+	'Figma',
+	'Node.js',
+	'PostgreSQL',
+];
+---
+
+<section id="about" class="mx-auto max-w-5xl px-6 py-24">
+	<h2 class="text-2xl font-bold tracking-tight md:text-3xl">About</h2>
+	<div class="mt-12 max-w-2xl space-y-4 text-neutral-400 leading-relaxed">
+		<p>
+			I'm a design engineer who works across the full stack — from wireframes
+			and prototypes to production code. I care about typography, spacing,
+			motion, and the small details that make software feel polished.
+		</p>
+		<p>
+			When I'm not designing or coding, you'll find me exploring new tools,
+			contributing to open source, or sketching ideas in a notebook.
+		</p>
+	</div>
+	<div class="mt-10">
+		<h3 class="mb-4 font-mono text-sm text-emerald-400">Tools & Technologies</h3>
+		<div class="flex flex-wrap gap-2">
+			{skills.map((skill) => (
+				<span class="rounded-full border border-neutral-800 px-4 py-1.5 text-sm text-neutral-400">
+					{skill}
+				</span>
+			))}
+		</div>
+	</div>
+</section>

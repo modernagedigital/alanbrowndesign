@@ -1,0 +1,31 @@
+---
+const links = [
+	{ label: 'Email', href: 'mailto:hello@alanbrown.design' },
+	{ label: 'GitHub', href: 'https://github.com/alanbrowndesign' },
+	{ label: 'LinkedIn', href: 'https://linkedin.com/in/alanbrowndesign' },
+];
+---
+
+<footer id="contact" class="border-t border-neutral-800">
+	<div class="mx-auto max-w-5xl px-6 py-16">
+		<h2 class="text-2xl font-bold tracking-tight md:text-3xl">Get in Touch</h2>
+		<p class="mt-4 max-w-md text-neutral-400">
+			Have a project in mind or just want to say hello? I'd love to hear from you.
+		</p>
+		<div class="mt-8 flex gap-6">
+			{links.map((link) => (
+				<a
+					href={link.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="font-mono text-sm text-emerald-400 transition-opacity hover:opacity-80"
+				>
+					{link.label}
+				</a>
+			))}
+		</div>
+		<p class="mt-16 text-sm text-neutral-800">
+			&copy; {new Date().getFullYear()} Alan Brown
+		</p>
+	</div>
+</footer>
