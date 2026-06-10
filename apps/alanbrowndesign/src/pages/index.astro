@@ -1,11 +1,239 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const projects = [
+	{
+		title: 'Meridian Banking',
+		desc: 'Reimagining everyday banking for 2M+ customers — a ground-up redesign of onboarding, payments and money management.',
+		tags: ['Product Strategy', 'UX/UI', 'Design System'],
+		visual: 'visual-1',
+	},
+	{
+		title: 'Pulse Health',
+		desc: 'A clinician-facing platform that turns fragmented patient data into clear, actionable care timelines.',
+		tags: ['Service Design', 'Data Viz', 'Accessibility'],
+		visual: 'visual-2',
+	},
+	{
+		title: 'Atlas Commerce',
+		desc: 'Headless commerce tooling for merchandising teams — cutting campaign build time from days to minutes.',
+		tags: ['B2B SaaS', 'Design Ops', 'Prototyping'],
+		visual: 'visual-3',
+	},
+	{
+		title: 'Nova Studio',
+		desc: 'An AI-assisted creative suite. I led design from zero to launch, defining interaction patterns for generative workflows.',
+		tags: ['0→1 Product', 'AI/ML UX', 'Brand'],
+		visual: 'visual-4',
+	},
+];
+
+const services = [
+	{ name: 'Product Strategy', desc: 'Research, positioning and roadmaps that connect user needs to business outcomes.' },
+	{ name: 'Interface Design', desc: 'Considered, craft-led UI for web and native — from first sketch to final ship.' },
+	{ name: 'Design Systems', desc: 'Scalable component libraries and tokens that keep large teams moving fast.' },
+	{ name: 'Team Leadership', desc: 'Building and mentoring design teams, and raising the bar for craft and process.' },
+];
+
+const stats = [
+	{ value: 12, suffix: '+', label: 'Years in product design' },
+	{ value: 40, suffix: '+', label: 'Products shipped' },
+	{ value: 9, suffix: '', label: 'Design awards' },
+	{ value: 6, suffix: '', label: 'Teams led' },
+];
+
+const statementWords =
+	'I lead design teams that turn complex problems into products people actually *enjoy* using — pairing sharp strategy with obsessive attention to craft.'.split(
+		' ',
+	);
 ---
 
 <Layout>
-	<Welcome />
+	<div class="preloader" aria-hidden="true">
+		<span class="preloader__name">Alan Brown — Portfolio ©2026</span>
+		<span class="preloader__count">000</span>
+	</div>
+
+	<div class="cursor" aria-hidden="true"></div>
+
+	<header class="site-header">
+		<div class="container site-header__inner">
+			<a class="site-header__logo" href="#top" aria-label="Alan Brown — home">AB<sup>®</sup></a>
+			<nav class="site-nav" aria-label="Primary">
+				<a href="#work">Work</a>
+				<a href="#about">About</a>
+				<a href="#contact">Contact</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="top">
+		<!-- ───────────────────────── Hero ───────────────────────── -->
+		<section class="hero">
+			<div class="hero__canvas" aria-hidden="true"></div>
+			<div class="container hero__content">
+				<div class="hero__eyebrow">
+					<span class="badge"><span class="badge__dot"></span>Available for select projects</span>
+					<span>Leeds, United Kingdom</span>
+				</div>
+				<h1 class="hero__title">
+					<span class="hero__title-line" style="display:block">Lead</span>
+					<span class="hero__title-row hero__title-line" style="display:flex"
+						>Product <em class="serif">Designer</em></span
+					>
+				</h1>
+				<div class="hero__meta">
+					<p>
+						Alan Brown — designing digital products with clarity, character and care for the people who use
+						them.
+					</p>
+					<a class="hero__scroll" href="#work">
+						Scroll to explore
+						<svg width="12" height="14" viewBox="0 0 12 14" fill="none" aria-hidden="true">
+							<path d="M6 1v11m0 0L1 7.5M6 12l5-4.5" stroke="currentColor" stroke-width="1.5" />
+						</svg>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- ──────────────────────── Marquee ──────────────────────── -->
+		<div class="marquee" aria-hidden="true">
+			<div class="marquee__track">
+				{
+					[0, 1].map(() => (
+						<span class="marquee__item">
+							Product Strategy <span class="star">✶</span> Interface Design <span class="star">✶</span>
+							Design Systems <span class="star">✶</span> Prototyping <span class="star">✶</span> Team
+							Leadership <span class="star">✶</span>
+						</span>
+					))
+				}
+			</div>
+		</div>
+
+		<!-- ───────────────────────── Work ───────────────────────── -->
+		<section class="section" id="work">
+			<div class="container">
+				<div class="section__head" data-reveal>
+					<h2 class="section__label">Selected Work</h2>
+					<span class="section__count">2019 — 2026</span>
+				</div>
+				<div class="work__list">
+					{
+						projects.map((project, index) => (
+							<article class="project" data-reveal>
+								<div class="project__media">
+									<div class={`project__visual ${project.visual}`} aria-hidden="true" />
+									<span class="project__index">{String(index + 1).padStart(2, '0')}</span>
+								</div>
+								<div class="project__body">
+									<h3>{project.title}</h3>
+									<p class="project__desc">{project.desc}</p>
+									<ul class="project__tags">
+										{project.tags.map((tag) => (
+											<li>{tag}</li>
+										))}
+									</ul>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- ───────────────────────── About ───────────────────────── -->
+		<section class="section" id="about">
+			<div class="container">
+				<div class="section__head" data-reveal>
+					<h2 class="section__label">About</h2>
+					<span class="section__count">01 / 03</span>
+				</div>
+				<p class="about__statement">
+					{
+						statementWords.map((word) =>
+							word.startsWith('*') ? (
+								<em class="word serif">{word.replaceAll('*', '')} </em>
+							) : (
+								<span class="word">{word} </span>
+							),
+						)
+					}
+				</p>
+				<div class="stats">
+					{
+						stats.map((stat) => (
+							<div class="stat">
+								<div class="stat__value">
+									<span data-count={stat.value}>{stat.value}</span><span class="suffix">{stat.suffix}</span>
+								</div>
+								<div class="stat__label">{stat.label}</div>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- ─────────────────────── Services ─────────────────────── -->
+		<section class="section" id="services">
+			<div class="container">
+				<div class="section__head" data-reveal>
+					<h2 class="section__label">What I Do</h2>
+					<span class="section__count">02 / 03</span>
+				</div>
+				<ul class="services__list">
+					{
+						services.map((service, index) => (
+							<li class="service" data-reveal>
+								<div class="service__row">
+									<span class="service__num">({String(index + 1).padStart(2, '0')})</span>
+									<h3 class="service__name">{service.name}</h3>
+									<p class="service__desc">{service.desc}</p>
+								</div>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<!-- ─────────────────────── Contact ─────────────────────── -->
+		<section class="contact" id="contact">
+			<div class="container">
+				<div class="section__head" data-reveal>
+					<h2 class="section__label">Contact</h2>
+					<span class="section__count">03 / 03</span>
+				</div>
+				<p class="contact__title">
+					<span class="contact__title-line" style="display:block">Let’s build</span>
+					<span class="contact__title-line" style="display:block"
+						>something <em class="serif">great</em></span
+					>
+				</p>
+				<a class="contact__cta" href="mailto:alan@modernage.digital" data-magnetic>
+					alan@modernage.digital
+					<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+						<path d="M2 14L14 2m0 0H4m10 0v10" stroke="currentColor" stroke-width="1.8" />
+					</svg>
+				</a>
+			</div>
+			<footer class="footer">
+				<div class="container footer__inner">
+					<span>©2026 Alan Brown</span>
+					<span>Leeds, UK — <span data-clock>00:00</span></span>
+					<nav class="footer__links" aria-label="Social">
+						<a href="https://www.linkedin.com" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+						<a href="https://dribbble.com" rel="noopener noreferrer" target="_blank">Dribbble</a>
+						<a href="https://x.com" rel="noopener noreferrer" target="_blank">X</a>
+					</nav>
+				</div>
+			</footer>
+		</section>
+	</main>
+
+	<script>
+		import '../scripts/main';
+	</script>
 </Layout>
